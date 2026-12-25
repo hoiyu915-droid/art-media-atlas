@@ -29,6 +29,10 @@ python3 tools/validate_atlas.py
 
 The first pilot profiles are M01, M02, M06, M17, M22, M39, M40, M43, M50, M69, M73, and M74. Each has four reference-ready crops: 02 fingerprint, 05 portrait, 06 anatomy, and 09 micro-technique.
 
+## Process notes
+
+`methods.json` lists the working order and, where recorded, when to stop for 22 of the 75 media. Text is in Traditional Chinese. The notes come from drawing one subject on screen in each medium and were reviewed only by the maker, so treat them as a starting point rather than craft instruction. The resolver does not read this file. An empty `stop_when` means none was recorded.
+
 ## Safe operating rule
 
 - Humans browse the full card in `cards/`.

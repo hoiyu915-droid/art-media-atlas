@@ -87,6 +87,17 @@ def main() -> None:
             panel = ROOT.parent / panel_path
             assert panel.is_file(), f"Missing reference panel: {panel}"
 
+    names = {item["id"]: (item["name_zh"], item["name_en"]) for item in media}
+    methods = json.loads((ROOT / "methods.json").read_text(encoding="utf-8"))
+    assert methods["atlas_id"] == "art-media-atlas" and methods["limitations"]
+    for medium_id, entry in methods["media"].items():
+        assert names.get(medium_id) == (entry["name_zh"], entry["name_en"]), f"Method name drift: {medium_id}"
+        assert entry["methods"], f"Missing methods: {medium_id}"
+        for method in entry["methods"]:
+            assert method["variant"] and method["process"], f"Missing process: {medium_id}"
+            assert all(isinstance(step, str) and step.strip() for step in method["process"])
+            assert isinstance(method["stop_when"], str), f"Missing stop_when field: {medium_id}"
+
     cards = [ROOT / item["card"] for item in media]
     assert len(set(cards)) == 75
     for item, card in zip(media, cards):

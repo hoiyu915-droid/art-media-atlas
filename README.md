@@ -13,6 +13,7 @@ The usable atlas is in [`Media/`](Media/README.md):
 - `Media/cards/` — complete M01–M75 cards for human browsing.
 - `Media/panels/` — pilot model-reference crops for 12 representative media.
 - `Media/profiles/` — structured YAML and JSON profiles.
+- `Media/methods.json` — working order and stopping notes for 22 media (Traditional Chinese).
 - `Media/recipes/` — reusable mixed-media prompt recipes.
 - `Media/contact-sheets/` — visual QA and browsing sheets.
 - `Media/thumbnails/` — lightweight gallery thumbnails.
